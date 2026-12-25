@@ -3,14 +3,14 @@
 NAME = "Priyanshi"
 ROLE = "Data scientist and AI engineer"
 INTRO = (
-    "I build LLM and NLP pipelines that turn interviews, surveys and social posts "
-    "into insights people can act on. My work runs from the first raw file to the final "
-    "report, with checks at every stage so the results can be trusted."
+    "I build LLM applications, AI agents, NLP pipelines and the data engineering behind them. "
+    "My work runs from raw data to a deployed service, with checks at every stage so the "
+    "results can be trusted."
 )
 
 # Labels on the hero artwork: what goes in, what comes out
-INPUTS = ["Audio", "Surveys", "Social"]
-OUTPUTS = ["Insights", "Tables", "Decks"]
+INPUTS = ["Audio", "Text", "Tables"]
+OUTPUTS = ["Insights", "APIs", "Reports"]
 
 FACTS = [
     ("1M+", "text entries analysed each month"),
@@ -27,55 +27,71 @@ def project(title, art, summary, about, did, flow, stack, demo):
 
 
 PROJECTS = [
-    project("Interview analysis", "voice", "Turning recorded conversations into research insights",
-       ["Research interviews take hours to transcribe, translate and summarise. This work uses AI to shorten the path from a recording to a clear report.",
+    project("Speech and conversation AI", "voice", "Turning recorded conversations into structured insight",
+       ["Recorded conversations take hours to transcribe, translate and summarise. This work uses AI to shorten the path from a recording to a clear report.",
         "Conversations are messy: people interrupt each other, switch languages and answer a question ten minutes after it was asked. The pipeline keeps track of who said what, so each insight can be linked to the people behind it."],
-       ["Worked with speech-to-text, speaker separation and translation", "Applied NLP to find sentiment, emotions, topics and themes", "Used language models to draft structured insights and presentations"],
-       [("Recording", "Audio or video is uploaded"), ("Transcript", "Speech becomes text, split by speaker"), ("Translation", "Other languages are brought into one"), ("Themes and sentiment", "Answers are grouped and scored"), ("Report", "Insights are placed in an editable deck")],
-       ["Python", "LLMs", "Speech-to-text", "NLP"],
-       ("talk", "A tagged transcript", [("Interviewer", "What made you switch brands?", ""), ("Participant", "The old one was fine, but the refill pack is so much easier.", "Theme: convenience. Sentiment: positive")])),
-    project("Social listening", "web", "Understanding what people say online",
-       ["Public posts and comments hold useful opinions, but they are scattered and noisy. This work collects them, keeps what is relevant and shows the main themes.",
-        "Keyword search alone brings back a lot of unrelated posts. Comparing the meaning of each post with the research question removes most of that noise before any deeper analysis begins."],
-       ["Engineered web data collection pipelines", "Filtered content by relevance using text embeddings", "Applied sentiment analysis, topic categorisation and multilingual translation"],
-       [("Research question", "The objective is turned into search terms"), ("Collect public posts", "Posts, comments and reviews are gathered"), ("Filter for relevance", "Unrelated content is removed by meaning"), ("Translate", "Posts are brought into one language"), ("Find themes", "Topics and sentiment are summarised")],
-       ["Python", "Web scraping", "NLP", "LLMs", "Streamlit"],
+       ["Integrated several speech-to-text services, with speaker separation and translation", "Applied NLP to find sentiment, emotions, topics and themes", "Used language models with structured outputs to draft summaries and presentations"],
+       [("Recording", "Audio or video is uploaded"), ("Transcript", "Speech becomes text, split by speaker"), ("Translation", "Other languages are brought into one"), ("Themes and sentiment", "Statements are grouped and scored"), ("Report", "Insights are placed in an editable deck")],
+       ["Python", "LLMs", "Speech-to-text", "NLP", "AWS"],
+       ("talk", "A tagged transcript", [("Speaker 1", "What made you change provider?", ""), ("Speaker 2", "The old one was fine, but the new app is so much easier.", "Theme: ease of use. Sentiment: positive")])),
+    project("Web and social text mining", "web", "Finding the signal in large volumes of public text",
+       ["Public posts, comments and reviews hold useful opinions, but they are scattered and noisy. This work collects them, keeps what is relevant and shows the main themes.",
+        "Keyword search alone brings back a lot of unrelated posts. Comparing the meaning of each post with the objective removes most of that noise before any deeper analysis begins."],
+       ["Engineered web data collection pipelines across several platforms", "Filtered content by relevance using text embeddings", "Applied sentiment analysis, entity recognition, topic modelling and translation"],
+       [("Objective", "A goal is turned into search terms"), ("Collect", "Posts, comments and reviews are gathered"), ("Filter for relevance", "Unrelated content is removed by meaning"), ("Translate", "Text is brought into one language"), ("Find themes", "Topics and sentiment are summarised")],
+       ["Python", "Web scraping", "Embeddings", "NLP", "LLMs", "Streamlit"],
        ("bars", "Share of posts by theme", [("Price", 38), ("Quality", 27), ("Delivery", 21), ("Packaging", 14)])),
     project("Synthetic data generation", "people", "Realistic data that follows the rules",
-       ["Synthetic data is only useful when it is consistent. This work combines language models with rule-based checks to produce coherent, valid records.",
-        "Each synthetic person starts with a profile, and every answer has to fit that profile as well as the logic of the questionnaire. When two answers contradict each other, the system finds the conflict, corrects it and checks the related answers again."],
-       ["Designed pipelines that generate high-quality synthetic data", "Combined LLM output with logic checks and correction", "Improved speed with asynchronous processing"],
-       [("Define structure", "Questions, quotas and rules are loaded"), ("Generate", "Profiles are built and answers written"), ("Check rules", "Every answer is tested against the logic"), ("Correct", "Conflicts are fixed with the reason attached"), ("Validate", "Related answers are checked again")],
+       ["Synthetic data helps when real data is limited, but it is only useful when it is consistent. This work combines language models with rule-based checks to produce coherent, valid records.",
+        "Each synthetic person starts with a profile, and every value has to fit that profile as well as the business rules. When two values contradict each other, the system finds the conflict, corrects it and checks the related fields again."],
+       ["Designed pipelines that generate high-quality synthetic data", "Combined LLM output with validation, confidence scores and automated correction", "Improved speed with asynchronous processing and batching"],
+       [("Define structure", "Fields, targets and rules are loaded"), ("Generate", "Profiles are built and values written"), ("Check rules", "Every value is tested against the logic"), ("Correct", "Conflicts are fixed with the reason attached"), ("Validate", "Related fields are checked again")],
        ["Python", "LLMs", "Asyncio", "Pydantic"],
-       ("table", "One record after correction", [("Question", "First answer", "Final answer"), ("Owns a car", "No", "No"), ("Car brand", "Brand A", "*Skipped"), ("Main transport", "Metro", "Metro")])),
-    project("Survey data pipelines", "table", "From raw responses to analysis-ready tables",
-       ["Survey data arrives in many formats and needs careful preparation. This work automates cleaning, structuring and tabulation.",
-        "Questions range from a simple yes or no to grids with several dimensions, and each type needs its own treatment. Because the stages are driven by configuration, a new survey can be processed without rewriting the pipeline."],
-       ["Developed automated ETL and data validation workflows", "Worked on cross-tabulation and statistical testing", "Used topic modelling to organise open-ended answers"],
-       [("Ingest", "Responses are read from different formats"), ("Validate and clean", "Low-quality answers are flagged"), ("Structure", "Each question type gets a clear schema"), ("Tabulate", "Weighted tables are tested for significance"), ("Report", "Tables become charts and slides")],
-       ["Python", "Pandas", "PostgreSQL", "Airflow"],
-       ("table", "A cross-tab with a significant difference marked", [("Would buy again", "18 to 34", "35 and over"), ("Yes", "*64%", "51%"), ("Not sure", "22%", "27%"), ("No", "14%", "22%")])),
-    project("Conversational data assistant", "vectors", "Asking questions of data in plain language",
-       ["Not everyone who needs an answer knows how a dataset is organised. This assistant lets people ask in their own words.",
-        "The language model works out what is being asked and picks the right tool. The figures themselves come from a calculation on the real data, and people can keep refining the table with follow-up questions."],
-       ["Connected an LLM to analysis tools through function calling", "Used semantic search to match questions to the right data", "Supported follow-up questions with conversation memory"],
-       [("Question", "Someone asks in everyday words"), ("Understand intent", "The model chooses a suitable tool"), ("Find the right data", "Semantic search matches the variables"), ("Calculate", "A tabulation engine produces the numbers"), ("Answer", "The table is returned, ready for follow-ups")],
-       ["Python", "LLMs", "Function calling", "Semantic search"],
-       ("talk", "A short exchange", [("Researcher", "Show satisfaction by age group", ""), ("Assistant", "Here is the table. Satisfaction is highest among people aged 35 to 44.", "Tool used: build table"), ("Researcher", "Now only for women", "")])),
-    project("Test data API", "graph", "Valid sample data for testing questionnaires",
-       ["Questionnaires with branching logic are hard to test by hand. This service produces sample responses that follow valid routes.",
-        "The questionnaire is treated as a graph, where each question is a point and each condition is a path between them. Walking those paths produces test data that behaves like real responses, so problems can be found before launch."],
-       ["Worked on graph-based logic and condition checks", "Added exports for common analysis tools", "Integrated the generator into an API"],
-       [("Read structure", "Questions and conditions are parsed"), ("Build graph", "Questions become connected points"), ("Find valid routes", "Possible paths are searched"), ("Generate", "Answers are created along each route"), ("Export", "Files are prepared for analysis tools")],
-       ["Python", "FastAPI", "Graph logic", "Pandas"],
-       ("route", "One valid route through a questionnaire", [("Q1", "Yes"), ("Q2", "Weekly"), ("Q3", "-"), ("Q4", "Online"), ("End", "Complete")])),
+       ("table", "One record after correction", [("Field", "First value", "Final value"), ("Owns a car", "No", "No"), ("Car brand", "Brand A", "*Removed"), ("Main transport", "Metro", "Metro")])),
+    project("Data pipelines and statistical analysis", "table", "From raw files to analysis-ready results",
+       ["Raw data arrives in many formats and needs careful preparation. This work automates ingestion, cleaning, structuring and statistical analysis.",
+        "Because the stages are driven by configuration, a new dataset can be processed without rewriting the pipeline. The results are weighted and tested for significance, so real differences stand out from random variation."],
+       ["Developed automated ETL and data validation workflows", "Worked on significance testing, weighting and comparison of control and exposed groups", "Used topic modelling and zero-shot classification to organise free text"],
+       [("Ingest", "Files are read from different formats"), ("Validate and clean", "Outliers and poor-quality records are flagged"), ("Structure", "Each field gets a clear schema"), ("Analyse", "Results are tested for significance"), ("Report", "Tables become charts and slides")],
+       ["Python", "Pandas", "DuckDB", "PostgreSQL", "Airflow"],
+       ("table", "A group comparison with a significant result marked", [("Measure", "Control", "Exposed"), ("Aware of product", "41%", "*49%"), ("Would consider it", "27%", "29%"), ("Would recommend it", "18%", "18%")])),
+    project("AI agent and RAG assistant", "vectors", "Asking questions of data and documents in plain language",
+       ["Not everyone who needs an answer knows how a dataset is organised, or which document to open. These assistants let people ask in their own words.",
+        "For data, a language model works out what is being asked and picks the right tool, while the figures come from a calculation on the real data. For documents, relevant passages are retrieved from a vector store and used to answer."],
+       ["Connected an LLM to analysis tools through function calling", "Used semantic search and vector stores to find the right data or passage", "Supported streamed answers, follow-up questions and conversation memory"],
+       [("Question", "Someone asks in everyday words"), ("Understand intent", "The model chooses a suitable tool"), ("Retrieve", "Semantic search finds the right source"), ("Compute", "A tool calculates or gathers the facts"), ("Answer", "The reply is returned, ready for follow-ups")],
+       ["Python", "LLMs", "RAG", "Function calling", "Semantic search", "FastAPI"],
+       ("talk", "A short exchange", [("User", "Show satisfaction by region", ""), ("Assistant", "Here is the table. Satisfaction is highest in the north.", "Tool used: build table"), ("User", "Now only for new customers", "")])),
+    project("Graph-based test data API", "graph", "Valid test data for complex decision logic",
+       ["Forms and workflows with branching logic are hard to test by hand. This service produces sample records that follow valid routes.",
+        "The logic is treated as a graph, where each step is a point and each condition is a path between them. Walking those paths produces test data that behaves like the real thing, so problems can be found before launch."],
+       ["Worked on graph traversal and condition checks", "Added exports for common analysis tools", "Integrated the generator into an API"],
+       [("Read structure", "Steps and conditions are parsed"), ("Build graph", "Steps become connected points"), ("Find valid routes", "Possible paths are searched"), ("Generate", "Values are created along each route"), ("Export", "Files are prepared for analysis tools")],
+       ["Python", "FastAPI", "NetworkX", "Pandas"],
+       ("route", "One valid route through a branching form", [("Step 1", "Yes"), ("Step 2", "Weekly"), ("Step 3", "-"), ("Step 4", "Online"), ("End", "Complete")])),
+]
+
+# Personal work on GitHub: (title, icon drawn in build.py, type, description, tools, link)
+ML_WORK = [
+    ("Animal image classifier", "layers", "Project", "A convolutional neural network that sorts photos into 100 animal species, with a web app that shows the prediction and its confidence.",
+     ["TensorFlow", "Keras", "CNN", "Streamlit"], "https://github.com/prisha1505/CritterClassifier"),
+    ("Channel recommender", "similar", "Project", "Explores a dataset of YouTube channels, then recommends similar ones using cosine similarity.",
+     ["Pandas", "Cosine similarity", "Plotly"], "https://github.com/prisha1505/Recommendation-System-using-ML"),
+    ("Business dashboards", "dash", "Project", "Interactive dashboards covering finance, sales, supply chain and banking customers.",
+     ["Power BI", "Tableau", "SQL"], "https://github.com/prisha1505/BI-DashPro"),
+    ("Generative models", "gen", "Hands-on labs", "Autoencoders, variational autoencoders and GANs that learn to create new images, including faces.",
+     ["GANs", "VAEs", "TensorFlow"], "https://github.com/prisha1505/CelebA-GAN-Experiments"),
+    ("Vision and explainability", "focus", "Hands-on labs", "Object detection, U-Net segmentation and Grad-CAM, which shows the part of an image a model relied on.",
+     ["U-Net", "Object detection", "Grad-CAM"], "https://github.com/prisha1505/GradCAM"),
+    ("Distributed training", "gpus", "Hands-on labs", "Training models across several GPUs and on TPUs, with custom training loops.",
+     ["Multi-GPU", "TPU", "Custom training"], "https://github.com/prisha1505/Multi-GPU-Mirrored-Strategy"),
 ]
 
 ABOUT = [
-    "I lead work on the systems between raw research data and the decision someone makes with it. That covers collecting and cleaning the data, applying language models where they help, and building the pipelines and APIs that make it dependable.",
+    "I lead work on AI systems that connect raw data to the decision someone makes with it. That covers data engineering, language models, agents and statistics, along with the pipelines and APIs that make them dependable in production.",
     "I have a degree in artificial intelligence and data science, and work at BioBrain Insights in Gurugram, where I received the Outstanding Contribution Award for consistent performance, ownership and impact.",
     "I like problems where language, statistics and engineering meet. A model’s answer is only a starting point for me: I want to know where it came from, how it was checked and whether someone else could repeat it.",
-    "Outside my main projects I keep learning through certifications, workshops and research. I have published on cross-linguistic transfer learning and earned certifications from Oracle, Microsoft and Google.",
+    "Outside my main projects I keep learning through certifications, workshops and research, and by building machine learning and deep learning projects. I have published on cross-linguistic transfer learning and earned certifications from Oracle, Microsoft and Google.",
 ]
 
 # (when, what, detail)
@@ -83,24 +99,28 @@ JOURNEY = [
     ("Nov 2021", "Started my degree", "B.Tech in artificial intelligence and data science"),
     ("Jul 2023", "First data science role", "Internship at Learn and Build, Jaipur"),
     ("Dec 2024", "Published and certified", "A paper on transfer learning, and Microsoft’s DP-600"),
-    ("Feb 2025", "Joined BioBrain Insights", "Data Scientist, building AI for market research"),
-    ("Now", "Leading the workflow", "From raw research data to finished insight"),
+    ("Feb 2025", "Joined BioBrain Insights", "Data Scientist, building LLM and data products"),
+    ("Now", "Leading the workflow", "From raw data to deployed AI"),
 ]
 
 # (area, how I use it, tools and techniques)
 SKILLS = [
+    ("Machine learning", "Framing a problem, preparing features, training a model and judging it on data it has not seen. I have used this in my internship, degree and personal projects.",
+     ["Scikit-learn", "Regression", "Classification", "Recommenders", "Feature engineering", "Hyperparameter tuning", "Model evaluation", "Exploratory analysis"]),
+    ("Deep learning and computer vision", "Building and training neural networks for images, from classifiers to generative models, and looking inside them to see what they learned.",
+     ["TensorFlow", "Keras", "PyTorch", "CNNs", "Transfer learning", "GANs", "Autoencoders", "U-Net", "Object detection", "YOLOv8", "Grad-CAM", "Distributed training"]),
     ("LLM engineering", "Prompts that return validated, structured data instead of loose text, so the next step in a pipeline can rely on them. Long inputs are split by token count, and prompt caching and usage logs keep cost visible.",
      ["OpenAI API", "Gemini", "Claude", "DeepSeek", "LangChain", "Structured outputs", "JSON Schema", "Pydantic", "Function calling", "Prompt engineering", "Prompt caching", "Token budgeting"]),
-    ("Agents and conversational AI", "Assistants that choose the right tool for a request, keep conversation memory, and work on real data rather than guessing.",
-     ["Tool selection", "Conversation memory", "Persona modelling", "Claude Agent SDK", "JSON Patch", "Streamlit"]),
-    ("NLP and text analytics", "Turning open-ended answers and posts into topics, themes, sentiment and entities, with checks for gibberish, profanity and repeated answers.",
+    ("Agents, RAG and assistants", "Assistants that choose the right tool for a request, retrieve the right passage, keep conversation memory, and work on real data rather than guessing.",
+     ["RAG", "Vector stores", "Tool selection", "Conversation memory", "Persona modelling", "Claude Agent SDK", "JSON Patch", "Streamlit"]),
+    ("NLP and text analytics", "Turning free text into topics, themes, sentiment and entities, with checks for gibberish, profanity and repeated answers.",
      ["Topic modelling", "Theme mapping", "Sentiment and emotion", "Named entity recognition", "Zero-shot classification", "KeyBERT", "spaCy", "NLTK", "Transformers", "Language detection"]),
-    ("Embeddings and semantic search", "Matching by meaning: filtering posts against an objective, merging duplicate topics, and finding the survey question a person is asking about.",
+    ("Embeddings and semantic search", "Matching by meaning: filtering content against an objective, merging duplicate topics, and finding the data a person is asking about.",
      ["Sentence Transformers", "MPNet", "BGE", "Cosine similarity", "Similarity thresholds", "Semantic deduplication", "Fuzzy matching"]),
     ("Speech, vision and media", "Converting recordings into analysable data, with speakers separated, languages routed to a suitable service and facial emotions linked to timestamps.",
      ["AssemblyAI", "Sarvam AI", "Google Speech-to-Text", "Speechmatics", "Speaker diarization", "AWS Rekognition", "OpenCV", "MoviePy"]),
-    ("Statistics and survey analysis", "Cross-tabulation with significance testing, weighting and rebasing, for question types from single choice to 3D grids.",
-     ["Z-tests", "T-tests", "Weighted statistics", "Cross-tabulation", "Netting", "Quota allocation", "statsmodels", "SciPy", "SPSS"]),
+    ("Statistics and experimentation", "Testing whether a difference is real, comparing control and exposed groups, and weighting samples so results represent the right population.",
+     ["Hypothesis testing", "Z-tests", "T-tests", "Control groups", "Outlier detection", "Weighted statistics", "Cross-tabulation", "Sampling", "statsmodels", "SciPy"]),
     ("Synthetic data and rule engines", "Generating data that obeys complex rules by combining LLM answers with deterministic logic, graph traversal and repeated validation.",
      ["Logic parsing", "Condition evaluation", "Directed graphs", "Depth-first search", "NetworkX", "Constraint checking", "Audit logging"]),
     ("Data engineering", "Modular, configuration-driven pipelines with scheduled runs, status tracking and fast processing of large files.",
@@ -109,34 +129,36 @@ SKILLS = [
      ["Apify", "Tavily", "Reddit API", "YouTube Data API", "Beautiful Soup", "aiohttp"]),
     ("Backend, concurrency and testing", "APIs and workers that handle long jobs, with controlled concurrency, retries and caching around external services.",
      ["FastAPI", "Asyncio", "Semaphores", "Retry with backoff", "Redis", "Celery", "Ray", "JWT", "Playwright"]),
-    ("Cloud, delivery and reporting", "Deploying services and delivering results as polished presentations, spreadsheets and analysis files.",
-     ["AWS", "Azure Blob Storage", "Azure DevOps", "Docker", "Git", "python-pptx", "OpenPyXL", "Matplotlib", "Word clouds"]),
+    ("Cloud, CI/CD and delivery", "Deploying services through automated build pipelines, and delivering results as APIs, presentations and analysis files.",
+     ["AWS", "Azure", "CI/CD", "Azure Blob Storage", "Azure DevOps", "Docker", "Git", "python-pptx", "OpenPyXL", "Matplotlib", "Word clouds"]),
     ("Also in my toolkit", "Languages, frameworks and platforms from my studies, certifications and other work.",
-     ["Python", "C++", "SQL", "PyTorch", "TensorFlow", "Scikit-learn", "YOLOv8", "FAISS", "RAG", "LangGraph", "vLLM", "Ollama", "MLflow", "Spark", "Snowflake", "Tableau", "GCP", "Azure ML Studio"]),
+     ["Python", "C++", "SQL", "FAISS", "LangGraph", "vLLM", "Ollama", "MLflow", "Spark", "Snowflake", "Tableau", "Power BI", "GCP", "Azure ML Studio"]),
 ]
 
-# Which projects use each skill area, as positions in PROJECTS (0 is the first)
-PROJECT_SHORT = ["Interviews", "Social", "Synthetic", "Surveys", "Assistant", "Test data"]
+# Which projects use each skill area, as positions in PROJECTS (0 is the first). 6 is the personal ML work.
+PROJECT_SHORT = ["Speech AI", "Text mining", "Synthetic", "Pipelines", "Agents", "Test data", "Personal ML"]
 USED_IN = {
+    "Machine learning": [6],
+    "Deep learning and computer vision": [6],
     "LLM engineering": [0, 1, 2, 3, 4],
-    "Agents and conversational AI": [2, 4],
+    "Agents, RAG and assistants": [2, 4],
     "NLP and text analytics": [0, 1, 3],
     "Embeddings and semantic search": [0, 1, 3, 4],
     "Speech, vision and media": [0],
-    "Statistics and survey analysis": [2, 3, 4],
+    "Statistics and experimentation": [2, 3, 4],
     "Synthetic data and rule engines": [2, 5],
     "Data engineering": [0, 2, 3],
     "Data collection": [1],
     "Backend, concurrency and testing": [0, 1, 2, 5],
-    "Cloud, delivery and reporting": [0, 2, 3, 5],
+    "Cloud, CI/CD and delivery": [0, 2, 3, 4, 5],
 }
 
 # (stage, icon drawn in build.py, what happens, examples)
 WORKFLOW = [
-    ("Collect", "collect", "Bring interviews, surveys, social posts and campaign data into one place.", ["Recordings", "Survey files", "Public posts", "Ad exposure"]),
-    ("Check", "check", "Clean the data, test it against rules and flag anything that looks wrong.", ["Validation", "Logic rules", "Quality flags"]),
-    ("Analyse", "analyse", "Apply language models and statistics to find themes, differences and answers.", ["Themes", "Sentiment", "Significance tests"]),
-    ("Deliver", "deliver", "Hand over results in the format each team already works with.", ["Presentations", "Tables", "APIs", "Chat"]),
+    ("Collect", "collect", "Bring audio, text, files and API data into one place.", ["Audio and video", "Files", "Web data", "APIs"]),
+    ("Check", "check", "Clean the data, test it against rules and flag anything that looks wrong.", ["Validation", "Business rules", "Outliers"]),
+    ("Model", "analyse", "Apply language models, NLP and statistics to find patterns and answers.", ["LLMs", "Embeddings", "Significance tests"]),
+    ("Deliver", "deliver", "Ship results as a service or report that people can use straight away.", ["APIs", "Assistants", "Dashboards", "Reports"]),
 ]
 
 EXPERIENCE = [
@@ -144,16 +166,20 @@ EXPERIENCE = [
         "title": "Data Scientist",
         "place": "BioBrain Insights (Tooliqa Innovations LLP), Gurugram",
         "dates": "Feb 2025 to present",
-        "about": "I lead the end-to-end AI and data workflow for market research: how raw interviews, surveys and social posts are collected, checked, analysed and delivered as findings a client can use.",
+        "about": "I lead the end-to-end AI and data workflow: how raw audio, text and structured data are collected, checked, modelled and delivered as products people can use.",
         "points": [
-            ("Workflow leadership", "Lead the workflow across seven connected codebases, working with engineering and analytics teams to turn research needs into production-ready solutions."),
-            ("Interview analysis", "Recordings are routed to a speech-to-text service that suits the language, then translated and analysed. The output is question, section and executive insights in an editable presentation."),
-            ("Social listening", "One research objective drives the whole run: search keywords, collection from social and retail platforms, relevance filtering, translation, sentiment and themes."),
-            ("Synthetic data", "Personas and quotas guide LLM-generated answers. Validation flags contradictions, and a correction engine fixes them and rechecks every question the change affects."),
-            ("Survey processing", "Configurable stages take responses through ingestion, cleaning, schema generation, open-text coding, weighted tables, significance testing, charts and slides."),
-            ("Campaign measurement", "Ad exposure data is joined to survey responses, and exposed and control groups are compared to show whether a campaign moved brand measures."),
-            ("Conversational analytics", "Assistants let researchers ask for a table in plain language, or question their own documents and get a streamed answer."),
-            ("Deployment and scale", "Pipelines handle more than a million records, with scheduled runs, FastAPI services, Docker and cloud deployment on AWS and Azure."),
+            ("Technical leadership", "Lead the workflow across seven connected codebases, working with engineering and analytics teams to turn business requirements into production-ready solutions."),
+            ("LLM applications", "Build applications on OpenAI, Claude, Gemini and DeepSeek models, with prompts and typed schemas that return structured data, plus caching and token tracking to control cost."),
+            ("Agents and RAG", "Deliver assistants that call tools through function calling, search by meaning, retrieve passages from vector stores and stream answers with conversation memory."),
+            ("Agentic workflows", "Design multi-step loops where a model generates, a validator checks and a correction step repairs, then rechecks everything the change affects before moving on."),
+            ("Performance and reliability", "Keep long AI jobs dependable with asynchronous calls, concurrency limits, batch processing and retries around external models and services."),
+            ("NLP and embeddings", "Apply topic modelling, zero-shot classification, sentiment analysis, entity recognition and semantic deduplication to large volumes of multilingual text."),
+            ("Evaluation and guardrails", "Check model output with schemas, business rules and confidence thresholds. Failures are corrected automatically and recorded in an audit log."),
+            ("Speech and vision", "Combine several speech-to-text services with speaker separation, translation and facial emotion analysis on AWS."),
+            ("Statistics and experimentation", "Measure impact by comparing control and exposed groups, using weighting and significance tests to separate real effects from noise."),
+            ("Synthetic data", "Generate realistic records with LLMs and rule engines, with targets that keep the overall mix accurate."),
+            ("Data engineering", "Run configurable ETL pipelines on more than a million records with Airflow, PostgreSQL, DuckDB and Parquet, tracking the status of every stage."),
+            ("APIs, cloud and CI/CD", "Ship FastAPI services with Docker and automated Azure DevOps pipelines, using AWS and Azure for hosting and storage."),
         ],
     },
     {
@@ -168,20 +194,36 @@ EXPERIENCE = [
     },
 ]
 
+# (role, icon drawn in build.py, what I bring, evidence, key skills)
+ROLES = [
+    ("Machine learning engineer", "curve", "Train and evaluate models, then package them so other systems can use them.",
+     ["Built classification and regression models in my internship and projects", "Trained a CNN on 100 image classes and served it in a web app", "Practised multi-GPU and TPU training"],
+     ["TensorFlow", "Scikit-learn", "Docker", "FastAPI"]),
+    ("AI engineer", "prompt", "Turn language models into dependable product features with predictable output.",
+     ["Work with four LLM providers in production code", "Use typed schemas, caching and token tracking", "Build document search with vector stores and streamed answers"],
+     ["LLMs", "RAG", "Embeddings", "Pydantic"]),
+    ("Agentic AI engineer", "agent", "Design systems where a model plans, uses tools and checks its own work.",
+     ["Connect models to tools with function calling", "Run generate, validate and correct loops", "Add conversation memory, confidence thresholds and audit logs"],
+     ["Function calling", "Tool selection", "Memory", "Guardrails"]),
+    ("Data scientist", "bell", "Find out what the data says, how certain it is and what to do next.",
+     ["Compare control and exposed groups with significance tests", "Analyse text through topics, sentiment and embeddings", "Present results as tables, charts and clear reports"],
+     ["Statistics", "NLP", "SQL", "Pandas"]),
+]
+
 # (step, what I do, how it shows up in the work)
 APPROACH = [
-    ("Start with the decision", "I begin with the question the research has to answer, then work backwards to the data, the analysis and the format people need.",
-     "In social listening, the research objective sets the search terms and decides which posts are relevant."),
+    ("Start with the decision", "I begin with the problem to solve and how success will be measured, then work backwards to the data, the model and the format people need.",
+     "In text mining, the objective sets the search terms and decides which content is relevant."),
     ("Break the work into stages", "Each stage has one job and a clear input and output, so it can be tested, rerun or replaced without disturbing the rest.",
      "Synthetic data grouping, validation and correction can run together or one at a time."),
     ("Use AI where judgement is needed", "Language models handle meaning, such as themes, summaries and intent. Fixed rules and statistics handle anything that must be exact.",
-     "The data assistant uses an LLM to understand a request, while a tabulation engine calculates the numbers."),
+     "The data assistant uses an LLM to understand a request, while a separate engine calculates the numbers."),
     ("Check every output", "Model responses must fit a defined structure and pass logic checks. When one fails, the reason goes back to the model so it can correct the answer.",
-     "Changing one survey answer triggers a new check of every question that depends on it."),
+     "Changing one value triggers a new check of every field that depends on it."),
     ("Design for scale and failure", "I plan for slow services, rate limits and large files with concurrency, batching and retries, and record the status of each run.",
      "Scheduled jobs log each stage, so a failure can be traced to the step that caused it."),
-    ("Deliver something people can use", "The work is finished when a researcher can act on it, in a format they already know, and their feedback shapes the next version.",
-     "Results arrive as editable presentations, spreadsheets, SPSS files or a chat."),
+    ("Deliver something people can use", "The work is finished when someone can act on it, in a format they already know, and their feedback shapes the next version.",
+     "Results arrive as an API, a chat assistant, an editable presentation or a spreadsheet."),
 ]
 
 LEARNING = [
@@ -217,9 +259,9 @@ LEARNING = [
 ]
 
 CONTACT_TOPICS = [
-    ("LLM and NLP pipelines", "Getting reliable, structured results from language models"),
-    ("Research and survey data", "Interviews, open text, social posts and tabulation"),
-    ("Synthetic data and agents", "Rule checking, personas and tools that answer questions"),
+    ("LLM applications, RAG and agents", "Getting reliable, structured results from language models"),
+    ("Data science and machine learning", "NLP, statistics, experimentation and predictive models"),
+    ("Data pipelines and APIs", "Taking AI from a notebook to a dependable service"),
 ]
 CONTACT = "Have a role, a project or a question about data and AI? I’d love to hear from you."
 LINKS = [
@@ -231,11 +273,11 @@ LINKS = [
 # Emoji shown before each heading. Delete a line to remove that emoji.
 EMOJI = {
     "1M+": "💬", "100+": "🎧", "30+": "🌍", "40%": "⚡",
-    "Interview analysis": "🎙️", "Social listening": "🌐", "Synthetic data generation": "🧬", "Survey data pipelines": "🧱", "Conversational data assistant": "🤖", "Test data API": "🎲",
-    "LLM engineering": "✨", "Agents and conversational AI": "🤖", "NLP and text analytics": "📝",
-    "Embeddings and semantic search": "🔍", "Speech, vision and media": "🎬", "Statistics and survey analysis": "📊",
+    "Speech and conversation AI": "🎙️", "Web and social text mining": "🌐", "Synthetic data generation": "🧬", "Data pipelines and statistical analysis": "🧱", "AI agent and RAG assistant": "🤖", "Graph-based test data API": "🎲",
+    "Machine learning": "📈", "Deep learning and computer vision": "🧠", "LLM engineering": "✨", "Agents, RAG and assistants": "🤖", "NLP and text analytics": "📝",
+    "Embeddings and semantic search": "🔍", "Speech, vision and media": "🎬", "Statistics and experimentation": "📊",
     "Synthetic data and rule engines": "🧪", "Data engineering": "🛠️", "Data collection": "🧲",
-    "Backend, concurrency and testing": "⚙️", "Cloud, delivery and reporting": "☁️", "Also in my toolkit": "🧰",
+    "Backend, concurrency and testing": "⚙️", "Cloud, CI/CD and delivery": "☁️", "Also in my toolkit": "🧰",
     "Data Scientist": "👩‍💻", "Data Science Intern": "🌱",
     "Education": "🎓", "Certifications": "📜", "Publications": "📚", "Workshops": "🧑‍🏫", "Awards": "🏆", "Memberships": "🤝",
 }

@@ -226,6 +226,30 @@ SCENES = {
         + f'<path d="M190 70C190 34 130 34 130 62" fill="none" stroke="{CORAL}" stroke-width="4" stroke-dasharray="7 6"/><path d="M121 53l9 12 10-11" fill="none" stroke="{CORAL}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle class="beat" cx="190" cy="74" r="10" fill="{CORAL}"/>',
     "hand": lambda: box(20, 22, 150, 96) + "".join(f'<rect class="eq" style="animation-delay:-{k*.3:.1f}s" x="{42+k*28}" y="{100-h}" width="18" height="{h}" rx="3" fill="{CORAL if k==2 else AQUA}"/>' for k, h in enumerate((26, 40, 58, 34)))
         + f'<path d="M202 34h84a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12h-52l-20 18V92h-12a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12z" fill="{ICE}"/>' + tick(233, 64, "#06232b", 1.1),
+    # personal ML work
+    "layers": lambda: "".join(box(24 + k * 58, 14 + k * 14, 34, 112 - k * 28, "#2b7f86" if k % 2 else PANEL) for k in range(4)) + flow_line("M242 70H262")
+        + "".join(f'<circle class="pop" style="animation-delay:{k*.5-4:.1f}s" cx="284" cy="{34+k*36}" r="12" fill="{CORAL if k==1 else AQUA}"/>' for k in range(3)),
+    "similar": lambda: "".join(f'<path d="M160 70L{x} {y}" stroke="{CORAL if near else LINE}" stroke-width="{5 if near else 3}"/><circle class="drift" style="animation-delay:-{k*.6:.1f}s" cx="{x}" cy="{y}" r="{15 if near else 10}" fill="{CORAL if near else "#2b7f86"}"/>' for k, (x, y, near) in enumerate(((210, 34, 1), (216, 104, 1), (104, 30, 1), (40, 70, 0), (84, 118, 0), (284, 70, 0), (290, 22, 0))))
+        + f'<circle class="beat" cx="160" cy="70" r="20" fill="{AQUA}" stroke="{ICE}" stroke-width="4"/>',
+    "dash": lambda: box(24, 10, 272, 120) + "".join(f'<rect class="eq" style="animation-delay:-{k*.3:.1f}s" x="{46+k*24}" y="{114-h}" width="15" height="{h}" rx="3" fill="{CORAL if k==3 else AQUA}"/>' for k, h in enumerate((30, 48, 38, 72, 56)))
+        + f'<circle cx="232" cy="52" r="22" fill="none" stroke="#2b7f86" stroke-width="13"/><circle cx="232" cy="52" r="22" fill="none" stroke="{ICE}" stroke-width="13" pathLength="100" stroke-dasharray="64 100"/><path d="M186 112l24-14 22 8 40-18" fill="none" stroke="{CORAL}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+    "gen": lambda: "".join(f'<rect class="pop" style="animation-delay:-{(a*3+b*5)%7*.5:.1f}s" x="{20+a*20}" y="{30+b*20}" width="17" height="17" rx="3" fill="{(AQUA, "#2b7f86", ICE, CORAL)[(a*3+b*b+a*b)%4]}"/>' for a in range(4) for b in range(4))
+        + flow_line("M108 70H138") + f'<path d="M144 36l44 24v20l-44 24z" fill="#2b7f86" stroke="{AQUA}" stroke-width="3"/>' + flow_line("M194 70H216", 1)
+        + box(222, 24, 84, 92) + f'<circle cx="264" cy="58" r="17" fill="{CORAL}"/><path d="M236 113a28 29 0 0 1 56 0z" fill="{AQUA}"/>',
+    "focus": lambda: box(60, 10, 200, 120) + f'<path d="M66 124l54-58 34 34 24-20 76 44z" fill="#2b7f86"/><circle cx="226" cy="38" r="12" fill="{ICE}"/>'
+        + "".join(f'<circle cx="126" cy="72" r="{q}" fill="{CORAL}" opacity="{o}"/>' for q, o in ((42, .25), (28, .45))) + f'<circle class="beat" cx="126" cy="72" r="13" fill="{CORAL}"/><path d="M78 42V26h16M158 26h16v16M174 102v16h-16M94 118H78v-16" fill="none" stroke="{ICE}" stroke-width="4"/>',
+    "gpus": lambda: "".join(flow_line(f"M76 70C130 70 130 {y} 190 {y}", k * .8) + box(190, y - 15, 104, 30, "#2b7f86") + "".join(f'<rect class="pop" style="animation-delay:-{(k+q)*.6:.1f}s" x="{202+q*22}" y="{y-6}" width="13" height="12" rx="2" fill="{CORAL if q==k else ICE}"/>' for q in range(4)) for k, y in enumerate((26, 70, 114)))
+        + f'<circle cx="54" cy="70" r="30" fill="{AQUA}"/><path d="M42 70h24M54 58v24" stroke="#06232b" stroke-width="5" stroke-linecap="round"/>',
+    # roles
+    "curve": lambda: f'<path d="M36 14v106h260" fill="none" stroke="{LINE}" stroke-width="4" stroke-linecap="round"/><path d="M50 26C80 96 130 104 284 108" fill="none" stroke="{AQUA}" stroke-width="6" stroke-linecap="round"/><path d="M50 40C90 92 150 88 284 78" fill="none" stroke="{CORAL}" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 10"/><circle class="beat" cx="150" cy="86" r="10" fill="{ICE}"/>',
+    "prompt": lambda: box(14, 38, 84, 64) + f'<path d="M30 58h50M30 72h50M30 86h28" stroke="{AQUA}" stroke-width="6" stroke-linecap="round"/>' + flow_line("M102 70H126")
+        + "".join(f'<path d="M{x} 28v84M118 {y}h84" stroke="{ICE}" stroke-width="5"/>' for x, y in ((144, 54), (160, 70), (176, 86))) + box(128, 38, 64, 64, CORAL, ICE) + flow_line("M208 70H228", 1)
+        + f'<path d="M252 34q-14 0-14 16v8q0 12-9 12 9 0 9 12v8q0 16 14 16M284 34q14 0 14 16v8q0 12 9 12-9 0-9 12v8q0 16-14 16" fill="none" stroke="{AQUA}" stroke-width="5" stroke-linecap="round"/>' + tick(258, 70, ICE, .9),
+    "agent": lambda: "".join(flow_line(f"M160 70L{x} {y}", k * .7) for k, (x, y) in enumerate(((52, 30), (52, 110), (268, 30), (268, 110))))
+        + "".join(box(x - 22, y - 20, 44, 40, "#2b7f86") for x, y in ((52, 30), (52, 110), (268, 30), (268, 110)))
+        + f'<g fill="none" stroke="{ICE}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="49" cy="27" r="7"/><path d="M55 33l6 6M42 104h20M42 116h12M258 38v-8M268 38V22M278 38V28M260 102l-6 8 6 8M276 102l6 8-6 8"/></g>'
+        + f'<rect x="126" y="40" width="68" height="60" rx="18" fill="{AQUA}"/><rect x="136" y="54" width="48" height="26" rx="12" fill="#06232b"/><g class="blink" fill="{ICE}"><circle cx="150" cy="67" r="5"/><circle cx="170" cy="67" r="5"/></g><path d="M160 40V26" stroke="{AQUA}" stroke-width="5"/><circle class="beat" cx="160" cy="21" r="7" fill="{CORAL}"/>',
+    "bell": lambda: f'<path d="M20 118C80 118 84 24 126 24S172 118 232 118z" fill="#2b7f86" stroke="{AQUA}" stroke-width="4"/><path d="M88 118C148 118 152 24 194 24S240 118 300 118z" fill="{CORAL}" fill-opacity=".55" stroke="{CORAL}" stroke-width="4"/><path d="M126 24v94M194 24v94" stroke="{ICE}" stroke-width="3" stroke-dasharray="6 6"/><path d="M132 12h56m-8-6l8 6-8 6m-40-12l-8 6 8 6" fill="none" stroke="{ICE}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
     # workflow
     "collect": lambda: "".join(flow_line(d, k * .7) for k, d in enumerate(("M50 24C110 24 120 70 160 70", "M50 70H160", "M50 116C110 116 120 70 160 70")))
         + "".join(f'<circle cx="46" cy="{y}" r="14" fill="{f}"/>' for y, f in ((24, AQUA), (70, ICE), (116, CORAL)))
@@ -466,7 +490,7 @@ table{border-collapse:collapse;width:100%}
 #grid-title{font-size:25px;color:var(--aqua);margin-top:48px}
 .note{color:var(--mute);margin:8px 0 18px}
 .scroll{overflow-x:auto}
-.grid{min-width:760px}
+.grid{min-width:860px}
 .grid th,.grid td{padding:10px;border-top:1px solid var(--line);text-align:center;font-weight:500}
 .grid thead th{border:0;color:var(--mute);font-size:15px}.grid thead td{border:0}
 .grid tbody th{text-align:left}
@@ -480,6 +504,18 @@ table{border-collapse:collapse;width:100%}
 .stage h3{font-size:25px;margin-bottom:8px}
 .stage p{color:var(--mute)}
 
+.more{padding-top:56px;border-top:1px solid var(--line)}
+.more>h3{margin-bottom:12px}
+.map.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 40px;margin-bottom:0}
+.three .stage:last-child{border-color:var(--aqua)}
+.map.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 64px;margin-bottom:0}
+#roles{margin-top:44px}
+.two .stage:last-child{border-color:var(--aqua)}
+.proof{margin-top:14px;padding-left:20px}.proof li{margin-bottom:6px}
+.stage .kind{color:var(--aqua);font-weight:600;font-size:15px;margin-bottom:4px}
+.see{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;text-underline-offset:4px}
+.see:hover{color:var(--aqua)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ring{flex:none;width:80px}.ring text{font:700 19px "Chakra Petch",sans-serif;fill:var(--ink)}
 .badge{flex:none;width:44px}
 .touch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:center}
@@ -527,9 +563,10 @@ html{scroll-padding-top:16px}
 .facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}
 .chip{max-width:420px}
 }
-@media(max-width:1000px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.map,.map.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.road{grid-template-columns:minmax(0,1fr)}.road li{padding:0 0 20px 30px}.road li::after{left:8px;top:22px;bottom:-4px;width:2px;height:auto}}
-@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr)}.demo{padding:16px}.demo th,.demo td{padding:8px 5px}.pts{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}}
+@media(max-width:760px){.map.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.route{gap:12px 8px}.route div{flex-basis:44px;padding:8px 2px;font-size:13px}.route div+div::before{width:8px;margin-right:2px}.map,.map.three{grid-template-columns:minmax(0,1fr)}.demo{padding:16px}.demo th,.demo td{padding:8px 5px}.pts{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}.pulse,.flow{opacity:0}.slide{width:auto;flex-wrap:wrap}.ticker{display:none}html{scroll-behavior:auto}.head .sticker{transition:none}}
 """
 
@@ -617,6 +654,8 @@ def page():
     jump = each(c.PROJECTS, lambda p: f'<a href="#{anchor(p["title"])}">{emo(p["title"])}{e(p["title"])}</a>')
     road = "".join(f'<li style="--i:{i}"><b>{e(w)}</b><strong>{e(t)}</strong><span>{e(d)}</span></li>' for i, (w, t, d) in enumerate(c.JOURNEY))
     flow = each(c.WORKFLOW, lambda w: f'<div class="stage">{scene(w[1])}<h3>{e(w[0])}</h3><p>{e(w[2])}</p>{tags(w[3])}</div>')
+    roles = each(c.ROLES, lambda r: f'<div class="stage">{scene(r[1])}<h3>{e(r[0])}</h3><p>{e(r[2])}</p><ul class="proof">{each(r[3], lambda t: f"<li>{e(t)}</li>")}</ul>{tags(r[4])}</div>')
+    more = each(c.ML_WORK, lambda m: f'<div class="stage">{scene(m[1])}<p class="kind">{e(m[2])}</p><h3>{e(m[0])}</h3><p>{e(m[3])}</p>{tags(m[4])}<a class="see" href="{e(m[5])}">View on GitHub<span class="sr">: {e(m[0])}</span></a></div>')
     topics = each(c.CONTACT_TOPICS, lambda t: f"<li><b>{e(t[0])}</b>{e(t[1])}</li>")
     skills = each(c.SKILLS, lambda s: f'<div class="skill"><h3>{emo(s[0])}{e(s[0])}</h3><p>{e(s[1])}</p>{tags(s[2])}</div>')
     approach = each(list(enumerate(c.APPROACH, 1)), lambda s: f'<div class="skill">{scene(ART_FOR_STEP[s[0]-1])}<h3>{s[0]}. {e(s[1][0])}</h3><p>{e(s[1][1])}</p><p class="eg"><b>In practice:</b> {e(s[1][2])}</p></div>')
@@ -628,7 +667,7 @@ def page():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(c.NAME)} portfolio</title>
-<meta name="description" content="Personal portfolio website of {e(c.NAME)}, a data scientist and AI engineer. Visitors read six detailed project stories with pipeline steps, plus skills, experience, working approach, education, certifications and contact links. Dark teal technology theme with circuit-board artwork, tech stickers, emoji and a portrait drawn as a processor chip. Also called a personal site, online resume or CV page.">
+<meta name="description" content="Personal portfolio website of {e(c.NAME)}, a data scientist and AI engineer. Visitors read six detailed project stories with pipeline steps, machine learning projects on GitHub, plus skills, experience, working approach, education, certifications and contact links. Dark teal technology theme with circuit-board artwork, tech stickers, emoji and a portrait drawn as a processor chip. Also called a personal site, online resume or CV page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>{CSS}</style>
 </head>
@@ -639,10 +678,10 @@ def page():
 <main>
 <section class="band facts" aria-label="Key figures"><div class="in">{each(c.FACTS, lambda f: f'<div><b><span class="num">{e(f[0])}</span> {emo(f[0])}</b>{e(f[1])}{fact_art(c.FACTS.index(f))}</div>')}</div></section>
 {ticker()}
-<section class="band" id="work"><div class="in">{head("Projects", "laptop")}<p class="intro">Six areas of work, each with its steps and an example of what comes out at the end.</p><div class="jump">{jump}</div>{each(c.PROJECTS, project)}</div></section>
+<section class="band" id="work"><div class="in">{head("Projects", "laptop")}<p class="intro">Six areas of professional work, each with its steps and an example of what comes out at the end, followed by my machine learning projects.</p><div class="jump">{jump}<a href="#ml">{emo("Machine learning")}Machine learning on GitHub</a></div>{each(c.PROJECTS, project)}<div class="more" id="ml"><h3>Machine learning on my GitHub</h3><p class="intro">Personal projects and hands-on labs in machine learning, deep learning and business intelligence.</p><div class="map three">{more}</div></div></div></section>
 <section class="band alt" id="about"><div class="in"><h2>About me <span class="emo" aria-hidden="true">👋</span></h2><div>{paras(c.ABOUT)}</div><h3>My journey so far</h3><ol class="road viz">{road}</ol></div></section>
 <section class="band" id="skills"><div class="in">{head("Skills and techniques", "brain")}<div class="find"><label for="find">Find a skill or tool</label><input id="find" type="search" placeholder="Try Python or embeddings" autocomplete="off"><span id="found" role="status"></span></div><div class="skills">{skills}</div>{matrix()}</div></section>
-<section class="band alt" id="experience"><div class="in">{head("Experience", "rocket")}<p class="intro">Every project I lead follows the same four stages, whatever the data looks like at the start.</p><div class="map">{flow}</div>{each(c.EXPERIENCE, job)}</div></section>
+<section class="band alt" id="experience"><div class="in">{head("Experience", "rocket")}<p class="intro">Every project I lead follows the same four stages, whatever the data looks like at the start.</p><div class="map">{flow}</div>{each(c.EXPERIENCE, job)}<div class="more" id="roles"><h3>How I fit your role</h3><p class="intro">What I bring to four kinds of team, with the work behind it.</p><div class="map two">{roles}</div></div></div></section>
 <section class="band" id="approach"><div class="in">{head("My approach", "robot")}<p class="intro">Six habits that keep AI work useful, repeatable and easy to trust.</p><div class="skills">{approach}</div></div></section>
 <section class="band alt" id="learning"><div class="in">{head("Education and achievements", "cap")}<div class="learn">{learn}</div></div></section>
 <section class="band" id="contact">{board(5, h=500, n=26)}<div class="in">{head("Let’s talk", "chat")}<div class="touch"><div><p>{e(c.CONTACT)}</p><ul>{topics}</ul><div class="btns">{each(c.LINKS, lambda l: f'<a class="btn" href="{e(l[1])}">{e(l[0])}</a>')}</div></div>{talk_art()}</div></div></section>
