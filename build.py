@@ -180,6 +180,120 @@ def head(text, name, tilt=7):
     return f'<div class="head"><h2>{text}</h2>{sticker(name, tilt)}</div>'
 
 
+# ---------- small illustrations ----------
+def fact_art(i):
+    """Dark-on-aqua strip under each key figure."""
+    ink = '#06232b'
+    if i == 0:      # lines of text
+        r = random.Random(2)
+        b = "".join(f'<rect class="pop" style="animation-delay:-{k*.3:.1f}s" x="{(k%4)*60}" y="{k//4*14+2}" width="{r.randint(24,52)}" height="7" rx="3.5" fill="{ink}"/>' for k in range(12))
+    elif i == 1:    # waveform
+        b = "".join(f'<rect class="eq" style="animation-delay:-{k*.13%1.6:.2f}s" x="{k*8}" y="{21-h}" width="4" height="{2*h}" rx="2" fill="{ink}"/>' for k in range(29) for h in [4 + round(abs(math.sin(k * .7)) * 15)])
+    elif i == 2:    # thirty dots, one per language
+        b = "".join(f'<circle class="pop" style="animation-delay:-{k*.17:.2f}s" cx="{k%15*15.6+7:.0f}" cy="{k//15*20+11}" r="5.5" fill="{ink}"/>' for k in range(30))
+    else:           # 40% of the bar removed
+        b = (f'<rect x="1.5" y="9.5" width="231" height="23" rx="6" fill="none" stroke="{ink}" stroke-width="3" stroke-dasharray="7 6"/>'
+             f'<rect x="0" y="8" width="140" height="26" rx="6" fill="{ink}"/>')
+    return svg(234, 42, b, 'class="mini"')
+
+
+def flow_line(d, delay=0.0, col=ICE):
+    return (f'<path d="{d}" fill="none" stroke="{LINE}" stroke-width="4"/>'
+            f'<path class="flow" pathLength="100" style="animation-delay:-{delay}s" d="{d}" stroke="{col}" stroke-width="5"/>')
+
+
+def box(x, y, w, h, fill=PANEL, stroke=AQUA, extra=""):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="3" {extra}/>'
+
+
+def tick(x, y, col=ICE, k=1):
+    return f'<path d="M{x} {y}l{8*k} {8*k} {15*k}-{17*k}" fill="none" stroke="{col}" stroke-width="{5*k}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+SCENES = {
+    # approach
+    "decide": lambda: "".join(flow_line(d, k * .8) for k, d in enumerate(("M10 30H90L150 66", "M10 70H150", "M10 110H90L150 74")))
+        + "".join(f'<circle cx="10" cy="{y}" r="7" fill="{AQUA}"/>' for y in (30, 70, 110))
+        + f'<circle cx="210" cy="70" r="54" fill="{PANEL}" stroke="{AQUA}" stroke-width="4"/><circle cx="210" cy="70" r="33" fill="none" stroke="{ICE}" stroke-width="4"/><circle class="beat" cx="210" cy="70" r="12" fill="{CORAL}"/>',
+    "stages": lambda: flow_line("M20 70H300") + "".join(
+        box(24 + k * 74, 44, 52, 52, CORAL if k == 2 else "#2b7f86", ICE if k == 2 else AQUA, f'class="pop" style="animation-delay:{k*.6-4:.1f}s"') + tick(38 + k * 74, 70, k=.9) for k in range(4)),
+    "judge": lambda: "".join(f'<circle class="drift" style="animation-delay:-{k*.7:.1f}s" cx="{78+44*math.cos(k*.785)*(.55 if k%2 else 1):.0f}" cy="{70+44*math.sin(k*.785)*(.55 if k%2 else 1):.0f}" r="9" fill="{CORAL if k%3==0 else AQUA}"/>' for k in range(8))
+        + flow_line("M138 70H190") + "".join(f'<rect x="{204+a*32}" y="{24+b*32}" width="26" height="26" rx="4" fill="{ICE if a==b else "#2b7f86"}"/>' for a in range(3) for b in range(3)),
+    "verify": lambda: box(40, 14, 96, 112) + "".join(f'<rect x="56" y="{32+k*26}" width="40" height="8" rx="4" fill="{CORAL if k==2 else AQUA}"/>' + (tick(104, 35 + k * 26, k=.8) if k != 2 else f'<path d="M106 80l14 14m0-14l-14 14" stroke="{CORAL}" stroke-width="4" stroke-linecap="round"/>') for k in range(4))
+        + flow_line("M140 88C200 88 200 116 236 104") + flow_line("M236 40C200 24 190 40 140 52", 1.5)
+        + f'<circle cx="250" cy="72" r="34" fill="{PANEL}" stroke="{AQUA}" stroke-width="4"/><circle class="spin" cx="250" cy="72" r="22" fill="none" stroke="{CORAL}" stroke-width="5" stroke-dasharray="26 9"/>',
+    "scale": lambda: "".join(flow_line(f"M20 {y}H300", k * .9, CORAL if k == 1 else ICE) + f'<circle cx="20" cy="{y}" r="9" fill="{AQUA}"/>' + box(282, y - 13, 26, 26, "#2b7f86") for k, y in enumerate((28, 74, 120)))
+        + f'<path d="M190 70C190 34 130 34 130 62" fill="none" stroke="{CORAL}" stroke-width="4" stroke-dasharray="7 6"/><path d="M121 53l9 12 10-11" fill="none" stroke="{CORAL}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle class="beat" cx="190" cy="74" r="10" fill="{CORAL}"/>',
+    "hand": lambda: box(20, 22, 150, 96) + "".join(f'<rect class="eq" style="animation-delay:-{k*.3:.1f}s" x="{42+k*28}" y="{100-h}" width="18" height="{h}" rx="3" fill="{CORAL if k==2 else AQUA}"/>' for k, h in enumerate((26, 40, 58, 34)))
+        + f'<path d="M202 34h84a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12h-52l-20 18V92h-12a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12z" fill="{ICE}"/>' + tick(233, 64, "#06232b", 1.1),
+    # workflow
+    "collect": lambda: "".join(flow_line(d, k * .7) for k, d in enumerate(("M50 24C110 24 120 70 160 70", "M50 70H160", "M50 116C110 116 120 70 160 70")))
+        + "".join(f'<circle cx="46" cy="{y}" r="14" fill="{f}"/>' for y, f in ((24, AQUA), (70, ICE), (116, CORAL)))
+        + f'<path d="M160 42v56a56 14 0 0 0 112 0V42" fill="#2b7f86"/><ellipse cx="216" cy="42" rx="56" ry="14" fill="{AQUA}"/><path d="M160 70a56 14 0 0 0 112 0" fill="none" stroke="{AQUA}" stroke-width="3"/>',
+    "check": lambda: "".join(f'<rect class="pop" style="animation-delay:{k*.4-4:.1f}s" x="{24+k%2*36}" y="{26+k//2*32}" width="28" height="24" rx="4" fill="{CORAL if k==3 else AQUA}"/>' for k in range(6))
+        + flow_line("M100 70H160") + f'<path d="M220 12l50 18v36c0 34-22 54-50 64-28-10-50-30-50-64V30z" fill="#2b7f86" stroke="{AQUA}" stroke-width="4"/>' + tick(200, 70, ICE, 1.7),
+    "analyse": lambda: "".join(f'<circle class="drift" style="animation-delay:-{k*.5:.1f}s" cx="{x}" cy="{y}" r="8" fill="{f}"/>' for k, (x, y, f) in enumerate(((50, 40, AQUA), (80, 104, AQUA), (110, 34, "#2b7f86"), (44, 84, "#2b7f86"), (252, 30, AQUA), (276, 74, "#2b7f86"), (122, 112, AQUA))))
+        + f'<path d="M206 94l34 32" stroke="{ICE}" stroke-width="13" stroke-linecap="round"/><circle cx="176" cy="64" r="44" fill="{PANEL}" stroke="{ICE}" stroke-width="7"/>'
+        + "".join(f'<rect class="eq" style="animation-delay:-{k*.4:.1f}s" x="{152+k*18}" y="{84-h}" width="12" height="{h}" rx="2" fill="{CORAL if k==1 else AQUA}"/>' for k, h in enumerate((20, 40, 28))),
+    "deliver": lambda: box(126, 12, 140, 84, "#2b7f86") + box(86, 32, 140, 84) + f'<path d="M104 96l26-22 22 12 34-32" fill="none" stroke="{CORAL}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle class="beat" cx="188" cy="52" r="8" fill="{ICE}"/><path d="M156 116v16M130 134h52" stroke="{AQUA}" stroke-width="5" stroke-linecap="round"/>' + flow_line("M20 74H84"),
+}
+
+
+def scene(name):
+    return svg(320, 140, SCENES[name](), 'class="scene viz"')
+
+
+def ring(value, top, label):
+    """Score drawn as a share of its maximum."""
+    k = value / top * 100
+    return (f'<svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33" fill="none" stroke="{LINE}" stroke-width="8"/>'
+            f'<circle cx="40" cy="40" r="33" fill="none" stroke="{AQUA}" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="{k:.1f} 100" transform="rotate(-90 40 40)"/>'
+            f'<text x="40" y="46" text-anchor="middle">{label}</text></svg>')
+
+
+BADGES = {
+    "Certifications": f'<path d="M16 28l-5 17 9-4 5 6 3-15M32 28l5 17-9-4-5 6" fill="{CORAL}"/><circle cx="24" cy="19" r="16" fill="{AQUA}"/>' + tick(15, 19, "#06232b", .8),
+    "Publications": f'<path d="M10 4h20l9 9v31H10z" fill="{ICE}"/><path d="M30 4v9h9z" fill="{AQUA}"/><path d="M16 21h17M16 28h17M16 35h10" stroke="#2b7f86" stroke-width="3" stroke-linecap="round"/>',
+    "Workshops": f'<rect x="4" y="7" width="40" height="27" rx="4" fill="#2b7f86" stroke="{AQUA}" stroke-width="3"/><path d="M12 26l8-8 6 5 9-9" fill="none" stroke="{CORAL}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 34v10M15 44h18" stroke="{ICE}" stroke-width="3" stroke-linecap="round"/>',
+    "Awards": f'<path d="M13 9H4c0 11 4 15 11 16M35 9h9c0 11-4 15-11 16" fill="none" stroke="{AQUA}" stroke-width="3.5"/><path d="M12 5h24v13a12 12 0 0 1-24 0z" fill="{CORAL}"/><path d="M24 30v8M15 42h18" stroke="{ICE}" stroke-width="5" stroke-linecap="round"/>',
+    "Memberships": f'<rect x="3" y="9" width="42" height="30" rx="5" fill="{AQUA}"/><circle cx="15" cy="21" r="5" fill="#06232b"/><path d="M7 34a8 8 0 0 1 16 0z" fill="#06232b"/><path d="M28 20h11M28 28h8" stroke="#06232b" stroke-width="3" stroke-linecap="round"/>',
+}
+RINGS = [(8.38, 10, "8.38"), (92.4, 100, "92%")]     # same order as the Education list
+
+
+def talk_art():
+    """Two people exchanging messages."""
+    dots = lambda x, y, col: "".join(f'<circle class="pop" style="animation-delay:{k*.35-4:.2f}s" cx="{x+k*24}" cy="{y}" r="7" fill="{col}"/>' for k in range(3))
+    return svg(480, 332, flow_line("M70 284C160 322 320 322 410 284")
+        + f'<g class="bob"><path d="M40 20h220a18 18 0 0 1 18 18v64a18 18 0 0 1-18 18H100l-34 30v-30H40a18 18 0 0 1-18-18V38a18 18 0 0 1 18-18z" fill="{AQUA}"/><path d="M50 54h180M50 82h120" stroke="#06232b" stroke-width="9" stroke-linecap="round"/></g>'
+        + f'<g class="bob late"><path d="M246 136h174a18 18 0 0 1 18 18v40a18 18 0 0 1-18 18h-6v26l-30-26H246a18 18 0 0 1-18-18v-40a18 18 0 0 1 18-18z" fill="{CORAL}"/>{dots(308, 174, "#06232b")}</g>'
+        + "".join(f'<g fill="{f}"><circle cx="{x}" cy="260" r="17"/><path d="M{x-30} 318a30 34 0 0 1 60 0z"/></g>' for x, f in ((60, ICE), (420, ICE))), 'class="viz"')
+
+
+def demo(kind, caption, rows):
+    star = lambda t: f'<b class="mark">{e(t[1:])}</b>' if t.startswith("*") else e(t)
+    if kind == "talk":
+        first = rows[0][0]
+        body = each(rows, lambda r: f'<div class="say{"" if r[0] == first else " reply"}"><b>{e(r[0])}</b>{e(r[1])}' + (f'<i>{e(r[2])}</i>' if r[2] else "") + "</div>")
+    elif kind == "bars":
+        body = each(rows, lambda r: f'<div class="barrow"><span>{e(r[0])}</span><span class="track"><span style="width:{r[1]/max(x[1] for x in rows)*100:.0f}%"></span></span><b>{r[1]}%</b></div>')
+    elif kind == "table":
+        body = "<table><tr>" + each(rows[0], lambda t: f'<th scope="col">{e(t)}</th>') + "</tr>" + each(rows[1:], lambda r: f'<tr><th scope="row">{e(r[0])}</th>' + each(r[1:], lambda t: f"<td>{star(t)}</td>") + "</tr>") + "</table>"
+    else:
+        body = '<div class="route">' + each(rows, lambda r: f'<div class="{"skip" if r[1] == "-" else ""}"><b>{e(r[0])}</b>{"Skipped" if r[1] == "-" else e(r[1])}</div>') + "</div>"
+    return f'<figure class="demo"><figcaption>{e(caption)} <span>Example with made-up data</span></figcaption>{body}</figure>'
+
+
+def matrix():
+    top = each(c.PROJECT_SHORT, lambda t: f'<th scope="col">{e(t)}</th>')
+    row = lambda name: f'<tr><th scope="row">{emo(name)}{e(name)}</th>' + each(range(len(c.PROJECT_SHORT)), lambda k: '<td><span class="dot">Used</span></td>' if k in c.USED_IN[name] else "<td></td>") + "</tr>"
+    return f'<h3 id="grid-title">Where each skill is used</h3><p class="note">Each dot marks a project that relies on that area.</p><div class="scroll" tabindex="0" role="region" aria-labelledby="grid-title"><table class="grid"><thead><tr><td></td>{top}</tr></thead><tbody>{each(c.USED_IN, row)}</tbody></table></div>'
+
+
+def anchor(title):
+    return title.lower().replace(" ", "-")
+
+
 # ---------- page ----------
 def each(items, fn):
     return "".join(fn(i) for i in items)
@@ -194,10 +308,10 @@ def paras(items):
 
 
 def project(p):
-    return f"""<article>
+    return f"""<article id="{anchor(p['title'])}">
 <div class="tell"><h3>{emo(p['title'])}{e(p['title'])}</h3><p class="sum">{e(p['summary'])}</p>{paras(p['about'])}
-<h4>What I worked on</h4><ul>{each(p['did'], lambda t: f'<li>{e(t)}</li>')}</ul>{tags(p['stack'])}</div>
-<div class="panel">{svg(640, 300, ART[p['art']]())}<h4>How it works</h4><ol>{"".join(f'<li style="--i:{i}">{e(t)}</li>' for i, t in enumerate(p['flow']))}</ol></div>
+<h4>What I worked on</h4><ul>{each(p['did'], lambda t: f'<li>{e(t)}</li>')}</ul>{tags(p['stack'])}{demo(*p['demo'])}</div>
+<div class="panel">{svg(640, 300, ART[p['art']]())}<h4>How it works</h4><ol>{"".join(f'<li style="--i:{i}">{e(t[0])}<span>{e(t[1])}</span></li>' for i, t in enumerate(p['flow']))}</ol></div>
 </article>"""
 
 
@@ -285,6 +399,8 @@ ol li:last-child{padding-bottom:0}ol li:last-child::before{background:var(--cora
 .skill{padding:32px 0;border-top:1px solid var(--line)}
 .skill h3{font-size:25px;color:var(--aqua);margin-bottom:10px}
 .skill p{max-width:60ch}
+.skill .eg{margin-top:12px;color:var(--mute)}
+.eg b{color:var(--ink);font-weight:600}
 
 .job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px 56px;padding:44px 0;border-top:1px solid var(--line)}
 .job:last-child{padding-bottom:0}
@@ -294,15 +410,83 @@ ol li:last-child{padding-bottom:0}ol li:last-child::before{background:var(--cora
 .pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin-top:28px}
 .pts p{margin-top:6px;color:var(--mute)}
 
-#learning .in>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 72px;margin-top:40px}
+#learning .learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 72px;margin-top:40px}
 #learning h3{font-size:25px;color:var(--aqua);margin-bottom:14px}
 #learning ul{list-style:none;padding:0}
-#learning li{padding:12px 0;border-top:1px solid var(--line)}
-#learning b,#learning span{display:block}#learning b{font-weight:600}#learning span{color:var(--mute)}
+#learning li{display:flex;gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+#learning li b,#learning li span{display:block}#learning b{font-weight:600}#learning li span{color:var(--mute)}
 
 #contact p{font-size:20px;max-width:46ch;margin:16px 0 28px}
 footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 76px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+.intro{font-size:20px;max-width:60ch;margin-bottom:28px;color:var(--mute)}
+.mini{display:block;width:100%;max-width:234px;margin-top:16px}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px}
+.jump a{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;border:1px solid var(--line);border-radius:8px;background:var(--panel);text-decoration:none;font-weight:500}
+.jump a:hover{border-color:var(--aqua)}
+nav a.here{color:var(--aqua);box-shadow:inset 0 -3px var(--coral)}
+.panel li span{display:block;font-size:15px;line-height:1.45;color:var(--mute)}
+
+.demo{margin:28px 0 0;padding:20px;border:1px solid var(--line);border-radius:12px;max-width:620px}
+.demo figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-bottom:16px;font-weight:600}
+.demo figcaption span{font-size:14px;font-weight:400;color:var(--mute)}
+.say{width:fit-content;max-width:85%;margin-top:10px;padding:10px 16px;border-radius:12px 12px 12px 2px;background:var(--panel)}
+.say b,.say i{display:block;font-size:14px;font-style:normal;color:var(--aqua)}
+.say i{margin-top:6px;color:var(--mute)}
+.reply{margin-left:auto;border-radius:12px 12px 2px 12px;background:#14505b}
+.barrow{display:grid;grid-template-columns:88px 1fr 44px;gap:12px;align-items:center;margin-top:10px}
+.barrow b{text-align:right}
+.track{height:16px;border-radius:4px;background:var(--panel)}.track span{display:block;height:100%;border-radius:4px;background:var(--aqua)}
+.barrow:nth-child(2) .track span{background:var(--coral)}
+table{border-collapse:collapse;width:100%}
+.demo th,.demo td{padding:9px 10px;text-align:left;border-top:1px solid var(--line);font-weight:400}
+.demo tr:first-child th{border:0;font-weight:600;color:var(--aqua)}
+.mark{padding:2px 9px;border-radius:5px;background:var(--coral);color:#06232b;font-weight:600}
+.route{display:flex;flex-wrap:wrap;gap:12px 26px}
+.route div{position:relative;flex:1 1 72px;padding:10px 6px;border:2px solid var(--coral);border-radius:8px;text-align:center;font-size:15px}
+.route b{display:block}
+.route div+div::before{content:"";position:absolute;right:100%;top:50%;width:28px;height:2px;margin-right:1px;background:var(--line)}
+.route .skip{border:2px dashed var(--line);color:var(--mute)}
+
+#about h3{font-size:25px;color:var(--aqua);margin:52px 0 24px}
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.road li{padding:34px 22px 0 0}
+.road li::after{left:20px;top:12px;bottom:auto;width:calc(100% - 22px);height:2px}
+.road b,.road strong,.road span{display:block}
+.road b{color:var(--aqua);font-weight:600}.road strong{font-weight:600;margin:2px 0}.road span{color:var(--mute);font-size:16px}
+
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:28px}
+.find label{font-weight:600}
+.find input{flex:0 1 320px;min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.find input::placeholder{color:var(--mute);opacity:1}
+.find span{color:var(--mute)}
+.skill[hidden]{display:none}
+.tags li.hit{background:var(--aqua);border-color:var(--aqua);color:#06232b;font-weight:600}
+#grid-title{font-size:25px;color:var(--aqua);margin-top:48px}
+.note{color:var(--mute);margin:8px 0 18px}
+.scroll{overflow-x:auto}
+.grid{min-width:760px}
+.grid th,.grid td{padding:10px;border-top:1px solid var(--line);text-align:center;font-weight:500}
+.grid thead th{border:0;color:var(--mute);font-size:15px}.grid thead td{border:0}
+.grid tbody th{text-align:left}
+.grid tbody tr:hover{background:var(--panel)}
+.dot{display:block;width:18px;height:18px;margin:auto;border-radius:50%;background:var(--aqua);overflow:hidden;text-indent:40px;white-space:nowrap}
+
+.scene{display:block;width:100%;max-width:320px;margin-bottom:20px}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;margin:12px 0 56px}
+.stage{padding-top:22px;border-top:4px solid var(--aqua)}
+.stage:last-child{border-color:var(--coral)}
+.stage h3{font-size:25px;margin-bottom:8px}
+.stage p{color:var(--mute)}
+
+.ring{flex:none;width:80px}.ring text{font:700 19px "Chakra Petch",sans-serif;fill:var(--ink)}
+.badge{flex:none;width:44px}
+.touch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 64px;align-items:center}
+.touch ul{list-style:none;padding:0;margin:0 0 32px;max-width:52ch}
+.touch li{padding:12px 0;border-top:1px solid var(--line);color:var(--mute)}
+.touch li b{display:block;color:var(--ink);font-weight:600}
+.touch>svg{width:100%;max-width:480px;margin:auto}
 
 /* motion */
 .eq,.beat,.drift,.spin,.blink{transform-box:fill-box;transform-origin:center}
@@ -339,11 +523,13 @@ ol li::before{animation:step 6s calc(var(--i)*1s) infinite}
 @media(max-width:760px){
 nav{position:static}nav a:first-child{width:100%}nav .in{gap:0 18px}
 html{scroll-padding-top:16px}
-.hero .in,#work article,#about .in>div,.skills,.job,#learning .in>div{grid-template-columns:minmax(0,1fr)}
+.hero .in,#work article,#about .in>div,.skills,.job,#learning .learn,.touch{grid-template-columns:minmax(0,1fr)}
 .facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}
 .chip{max-width:420px}
 }
-@media(max-width:520px){.pts{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}}
+@media(max-width:1000px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.road{grid-template-columns:minmax(0,1fr)}.road li{padding:0 0 20px 30px}.road li::after{left:8px;top:22px;bottom:-4px;width:2px;height:auto}}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr)}.demo{padding:16px}.demo th,.demo td{padding:8px 5px}.pts{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}}
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}.pulse,.flow{opacity:0}.slide{width:auto;flex-wrap:wrap}.ticker{display:none}html{scroll-behavior:auto}.head .sticker{transition:none}}
 """
 
@@ -361,13 +547,38 @@ const root = document.documentElement, btn = document.getElementById('motion');
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // animate only what is on screen
 const seen = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('off', !x.isIntersecting)), {rootMargin: '80px'});
-document.querySelectorAll('.hero, .ticker, .panel, .head, #contact').forEach(x => seen.observe(x));
+document.querySelectorAll('.hero, .facts, .ticker, .panel, .head, .viz, #contact').forEach(x => seen.observe(x));
 btn.hidden = calm;
 btn.addEventListener('click', () => {
   const p = root.classList.toggle('paused');
   btn.title = p ? 'Play motion' : 'Pause motion';
   btn.setAttribute('aria-label', btn.title);
   btn.querySelector('path').setAttribute('d', p ? 'M6 3l11 7-11 7z' : 'M5 4h3v12H5zM12 4h3v12h-3z');
+});
+// mark the section being read in the menu
+const links = new Map([...document.querySelectorAll('nav a[href^="#"]')].map(a => [a.hash.slice(1), a]));
+const spy = new IntersectionObserver(es => es.forEach(x => {
+  const a = links.get(x.target.id);
+  a.classList.toggle('here', x.isIntersecting);
+  if (x.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+}), {rootMargin: '-45% 0px -54% 0px'});
+document.querySelectorAll('main section[id]').forEach(x => spy.observe(x));
+// skill search
+const find = document.getElementById('find'), found = document.getElementById('found');
+find.addEventListener('input', () => {
+  const q = find.value.trim().toLowerCase();
+  let n = 0;
+  document.querySelectorAll('#skills .skill').forEach(s => {
+    let hits = 0;
+    s.querySelectorAll('.tags li').forEach(t => {
+      const hit = q !== '' && t.textContent.toLowerCase().includes(q);
+      t.classList.toggle('hit', hit);
+      hits += hit;
+    });
+    s.hidden = q !== '' && !hits && !s.querySelector('h3').textContent.toLowerCase().includes(q);
+    n += !s.hidden;
+  });
+  found.textContent = q === '' ? '' : n ? `Found in ${n} ${n === 1 ? 'area' : 'areas'}` : 'No match. Try a broader word.';
 });
 if (!calm) {
   // key figures count up once
@@ -399,32 +610,42 @@ if (!calm) {
 """
 
 
+ART_FOR_STEP = ["decide", "stages", "judge", "verify", "scale", "hand"]
+
+
 def page():
+    jump = each(c.PROJECTS, lambda p: f'<a href="#{anchor(p["title"])}">{emo(p["title"])}{e(p["title"])}</a>')
+    road = "".join(f'<li style="--i:{i}"><b>{e(w)}</b><strong>{e(t)}</strong><span>{e(d)}</span></li>' for i, (w, t, d) in enumerate(c.JOURNEY))
+    flow = each(c.WORKFLOW, lambda w: f'<div class="stage">{scene(w[1])}<h3>{e(w[0])}</h3><p>{e(w[2])}</p>{tags(w[3])}</div>')
+    topics = each(c.CONTACT_TOPICS, lambda t: f"<li><b>{e(t[0])}</b>{e(t[1])}</li>")
     skills = each(c.SKILLS, lambda s: f'<div class="skill"><h3>{emo(s[0])}{e(s[0])}</h3><p>{e(s[1])}</p>{tags(s[2])}</div>')
-    learn = each(c.LEARNING, lambda g: f"<section><h3>{emo(g[0])}{e(g[0])}</h3><ul>" + each(g[1], lambda i: f"<li><b>{e(i[0])}</b><span>{e(i[1])}</span></li>") + "</ul></section>")
+    approach = each(list(enumerate(c.APPROACH, 1)), lambda s: f'<div class="skill">{scene(ART_FOR_STEP[s[0]-1])}<h3>{s[0]}. {e(s[1][0])}</h3><p>{e(s[1][1])}</p><p class="eg"><b>In practice:</b> {e(s[1][2])}</p></div>')
+    icon = lambda group, k: ring(*RINGS[k]) if group == "Education" else svg(48, 48, BADGES[group], 'class="badge"')
+    learn = each(c.LEARNING, lambda g: f"<section><h3>{emo(g[0])}{e(g[0])}</h3><ul>" + "".join(f"<li>{icon(g[0], k)}<div><b>{e(t)}</b><span>{e(d)}</span></div></li>" for k, (t, d) in enumerate(g[1])) + "</ul></section>")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(c.NAME)} portfolio</title>
-<meta name="description" content="Personal portfolio website of {e(c.NAME)}, a data scientist and AI engineer. Visitors read six detailed project stories with pipeline steps, plus skills, experience, education, certifications and contact links. Dark teal technology theme with circuit-board artwork, tech stickers, emoji and a portrait drawn as a processor chip. Also called a personal site, online resume or CV page.">
+<meta name="description" content="Personal portfolio website of {e(c.NAME)}, a data scientist and AI engineer. Visitors read six detailed project stories with pipeline steps, plus skills, experience, working approach, education, certifications and contact links. Dark teal technology theme with circuit-board artwork, tech stickers, emoji and a portrait drawn as a processor chip. Also called a personal site, online resume or CV page.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>{CSS}</style>
 </head>
 <body id="top">
 <div class="bar" aria-hidden="true"></div>
-<nav aria-label="Main"><div class="in"><a href="#top">{logo()}{e(c.NAME)}</a><a href="#work">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#learning">Education</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Main"><div class="in"><a href="#top">{logo()}{e(c.NAME)}</a><a href="#work">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#approach">Approach</a><a href="#learning">Education</a><a href="#contact">Contact</a></div></nav>
 <header class="band hero">{board(8)}<div class="in"><div><h1>{e(c.NAME)}</h1><p class="role">{e(c.ROLE)}</p><p>{e(c.INTRO)}</p><div class="btns"><a class="btn" href="#work">See my projects</a><a class="btn" href="#contact">Contact me</a></div></div>{chip()}</div></header>
 <main>
-<section class="band facts" aria-label="Key figures"><div class="in">{each(c.FACTS, lambda f: f'<div><b><span class="num">{e(f[0])}</span> {emo(f[0])}</b>{e(f[1])}</div>')}</div></section>
+<section class="band facts" aria-label="Key figures"><div class="in">{each(c.FACTS, lambda f: f'<div><b><span class="num">{e(f[0])}</span> {emo(f[0])}</b>{e(f[1])}{fact_art(c.FACTS.index(f))}</div>')}</div></section>
 {ticker()}
-<section class="band" id="work"><div class="in">{head("Projects", "laptop")}{each(c.PROJECTS, project)}</div></section>
-<section class="band alt" id="about"><div class="in"><h2>About me <span class="emo" aria-hidden="true">👋</span></h2><div>{paras(c.ABOUT)}</div></div></section>
-<section class="band" id="skills"><div class="in">{head("Skills and techniques", "brain")}<div class="skills">{skills}</div></div></section>
-<section class="band alt" id="experience"><div class="in">{head("Experience", "rocket")}{each(c.EXPERIENCE, job)}</div></section>
-<section class="band" id="learning"><div class="in">{head("Education and achievements", "cap")}<div>{learn}</div></div></section>
-<section class="band alt" id="contact">{board(5, h=500, n=26)}<div class="in">{head("Let’s talk", "chat")}<p>{e(c.CONTACT)}</p><div class="btns">{each(c.LINKS, lambda l: f'<a class="btn" href="{e(l[1])}">{e(l[0])}</a>')}</div></div></section>
+<section class="band" id="work"><div class="in">{head("Projects", "laptop")}<p class="intro">Six areas of work, each with its steps and an example of what comes out at the end.</p><div class="jump">{jump}</div>{each(c.PROJECTS, project)}</div></section>
+<section class="band alt" id="about"><div class="in"><h2>About me <span class="emo" aria-hidden="true">👋</span></h2><div>{paras(c.ABOUT)}</div><h3>My journey so far</h3><ol class="road viz">{road}</ol></div></section>
+<section class="band" id="skills"><div class="in">{head("Skills and techniques", "brain")}<div class="find"><label for="find">Find a skill or tool</label><input id="find" type="search" placeholder="Try Python or embeddings" autocomplete="off"><span id="found" role="status"></span></div><div class="skills">{skills}</div>{matrix()}</div></section>
+<section class="band alt" id="experience"><div class="in">{head("Experience", "rocket")}<p class="intro">Every project I lead follows the same four stages, whatever the data looks like at the start.</p><div class="map">{flow}</div>{each(c.EXPERIENCE, job)}</div></section>
+<section class="band" id="approach"><div class="in">{head("My approach", "robot")}<p class="intro">Six habits that keep AI work useful, repeatable and easy to trust.</p><div class="skills">{approach}</div></div></section>
+<section class="band alt" id="learning"><div class="in">{head("Education and achievements", "cap")}<div class="learn">{learn}</div></div></section>
+<section class="band" id="contact">{board(5, h=500, n=26)}<div class="in">{head("Let’s talk", "chat")}<div class="touch"><div><p>{e(c.CONTACT)}</p><ul>{topics}</ul><div class="btns">{each(c.LINKS, lambda l: f'<a class="btn" href="{e(l[1])}">{e(l[0])}</a>')}</div></div>{talk_art()}</div></div></section>
 </main>
 <footer><div class="in"><span>{e(c.NAME)}</span><a href="#top">Back to top</a></div></footer>
 <button id="motion" type="button" aria-label="Pause motion" title="Pause motion" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4h3v12H5zM12 4h3v12h-3z"/></svg></button>
